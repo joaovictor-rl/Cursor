@@ -1,3 +1,5 @@
+<p align="center"><img src="docs/banner.png" alt="Cursor — calculadora de trajetória acadêmica"></p>
+
 # Cursor
 
 **Calculadora de trajetória acadêmica para alunos da UFPA.** Você envia o PDF do histórico emitido pelo SIGAA e o Cursor mostra, em uma página, em que ponto do curso você está e quanto falta para se formar.
@@ -43,20 +45,20 @@ Uma expressão regular reconhece a linha com o código (período, código, CH, c
 
 **Semestres.** Na UFPA, os períodos .2 e .4 são regulares e o .1 e o .3 são intensivos (férias). Como no SIGAA, `.1 + .2` formam o 1º semestre do ano e `.3 + .4` o 2º.
 
-**Simulador.** A UFPA avalia por conceitos, não por notas. O simulador usa o meio de cada faixa e parte do CRG oficial:
+**Simulador.** A UFPA avalia por conceitos, não por notas. Cada conceito tem um valor fixo no cálculo do CR, definido pela Instrução Normativa PROEG nº 02/2008, e o simulador parte do CRG oficial:
 
-| Conceito | Faixa | Valor usado |
+| Conceito | Faixa | Valor no CR |
 |---|---|---|
-| Excelente (E) | 9–10 | 9,5 |
+| Excelente (E) | 9–10 | 10 |
 | Bom (B) | 7–8 | 7,5 |
-| Regular (R) | 5–6 | 5,5 |
-| Insuficiente (I) | 0–4 | 2,0 |
+| Regular (R) | 5–6 | 5 |
+| Insuficiente (I) | 0–4 | 2,5 |
 
 ```
 CRG novo = (CRG oficial × CH já avaliada + Σ valor do conceito × CH) ÷ (CH já avaliada + Σ CH simulada)
 ```
 
-Como o PDF mostra só a letra, e não a nota exata, o resultado é uma **estimativa**.
+Os CRs calculados com esses valores batem com os que o próprio SIGAA imprime no histórico.
 
 ## Privacidade e segurança
 
@@ -120,15 +122,15 @@ pip install pytest httpx
 cd backend && python -m pytest
 ```
 
-São 23 testes que cobrem a leitura do PDF, os cálculos e a API, incluindo arquivo inválido, limite de tamanho e cabeçalhos de segurança.
+São 27 testes que cobrem a leitura do PDF, os cálculos e a API, incluindo arquivo inválido, limite de tamanho e cabeçalhos de segurança.
 
 ## Hospedagem
 
-O site está no O site está no [Render](https://render.com), no plano gratuito., no plano gratuito. O `Dockerfile` compila o React, instala a API e serve os dois pelo mesmo endereço. Cada `git push` na branch `main` gera um novo deploy.
+O site está no ar em [cursor-vfrg.onrender.com](https://cursor-vfrg.onrender.com), no plano gratuito do [Render](https://render.com). O `Dockerfile` compila o React, instala a API e serve os dois pelo mesmo endereço. Cada `git push` na branch `main` gera um novo deploy.
 
 ## Créditos
 
-O logo foi desenhado com a fonte Transcity (Dharmas Studio) e convertido em vetor, então o arquivo da fonte não é distribuído. Os textos usam [Instrument Serif](https://fonts.google.com/specimen/Instrument+Serif) e [Newsreader](https://fonts.google.com/specimen/Newsreader).
+O título usa [Playfair Display](https://fonts.google.com/specimen/Playfair+Display) e [UnifrakturMaguntia](https://fonts.google.com/specimen/UnifrakturMaguntia); os textos, [Instrument Serif](https://fonts.google.com/specimen/Instrument+Serif) e [Newsreader](https://fonts.google.com/specimen/Newsreader). Todas são livres.
 
 Projeto independente, sem vínculo oficial com a UFPA.
 

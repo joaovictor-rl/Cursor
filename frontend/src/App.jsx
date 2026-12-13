@@ -8,10 +8,9 @@ import ProgressoCH from "./components/ProgressoCH";
 import Previsao from "./components/Previsao";
 import Simulador from "./components/Simulador";
 import Disciplinas from "./components/Disciplinas";
-import Logo from "./components/Logo";
 import BotaoTema from "./components/BotaoTema";
 
-const HOJE = new Date().toLocaleDateString("pt-BR", { day: "2-digit", month: "long", year: "numeric" });
+const HOJE = new Date().toLocaleDateString("pt-BR", { day: "2-digit", month: "short", year: "numeric" }).replace(" de ", " ").replace(" de ", " ");
 
 export default function App() {
   const [historico, setHistorico] = useState(null);
@@ -45,16 +44,17 @@ export default function App() {
   return (
     <div className={`pagina ${historico ? "" : "inicial"}`}>
       <header className="jornal">
+        <p className="jornal-rotulo"><span>Sistemas de Informação</span></p>
         <div className="jornal-faixa">
-          <span>Edição de {HOJE}</span>
-          <span className="jornal-faixa-centro">O jornal da sua trajetória acadêmica</span>
+          <span className="jornal-lado">Edição de<br />{HOJE}</span>
+          <span className="jornal-faixa-centro">✱ <span className="gotica">Trajetória Acadêmica</span> ✱</span>
           <div className="jornal-faixa-direita">
-            <span>Sistemas de Informação · UFPA</span>
+            <span className="jornal-lado">SIGAA<br />UFPA</span>
             <BotaoTema />
           </div>
         </div>
         <div className="jornal-manchete">
-          <h1 className="logo"><Logo /></h1>
+          <h1 className="logo">Cursor</h1>
         </div>
         <div className="jornal-sub">
           <p className="subtitulo">Envie o histórico do SIGAA e leia, em uma página, em que ponto do curso você está.</p>
@@ -73,12 +73,10 @@ export default function App() {
             {historico.aluno.emitido_em && <> · histórico emitido em {historico.aluno.emitido_em}</>}
           </p>
           <Resumo resumo={m.resumo} previsao={m.previsao} />
-          <div className="grade">
-            <GraficoCR semestres={m.semestres} crg={m.resumo.crg} />
-            <GraficoSemestres semestres={m.semestres} />
-            <ProgressoCH resumo={m.resumo} concluidas={m.concluidas.length} pendentes={m.pendentes.length} />
-            <Previsao previsao={m.previsao} />
-          </div>
+          <GraficoCR semestres={m.semestres} crg={m.resumo.crg} />
+          <GraficoSemestres semestres={m.semestres} />
+          <ProgressoCH resumo={m.resumo} concluidas={m.concluidas.length} pendentes={m.pendentes.length} />
+          <Previsao previsao={m.previsao} />
           <Simulador historico={historico} />
           <Disciplinas concluidas={m.concluidas} pendentes={m.pendentes} />
         </main>

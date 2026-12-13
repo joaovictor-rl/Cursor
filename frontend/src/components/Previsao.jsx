@@ -1,27 +1,34 @@
 import { horas } from "../formato";
+import Materia from "./Materia";
 
 export default function Previsao({ previsao }) {
   const atrasado = previsao.dentro_do_prazo === false;
   return (
-    <section className="bloco">
-      <h2>Previsão de formatura</h2>
-      <p className="bloco-dica">
-        Contando que você passe no que está cursando em {previsao.contando_de}: horas que ainda faltam ÷ média de horas que você cursa por semestre
-      </p>
-      <div className="previsao-destaque">
-        <span className="previsao-periodo">{previsao.periodo_previsto ?? "—"}</span>
+    <Materia
+      titulo="Previsão de formatura"
+      dica={`Contando que você passe no que está cursando em ${previsao.contando_de}`}
+      invertida
+      texto={
+        `A previsão divide as horas que ainda faltam pela média de horas que você cursa por semestre. ` +
+        `No seu ritmo, de ${previsao.ritmo} h por semestre, faltam ${previsao.semestres_restantes ?? "—"} semestres ` +
+        `depois deste, e a formatura fica para ${previsao.periodo_previsto ?? "—"}. ` +
+        (atrasado && previsao.ritmo_para_o_prazo
+          ? `Para terminar dentro do prazo do curso (${previsao.prazo}), seriam precisas ${previsao.ritmo_para_o_prazo} h por semestre.`
+          : previsao.prazo ? `Isso fica dentro do prazo do curso (${previsao.prazo}).` : "")
+      }
+      notas={[
+        { titulo: "Falta cumprir", valor: horas(previsao.ch_restante) },
+        { titulo: "Seu ritmo", valor: `${previsao.ritmo} h` },
+      ]}
+    >
+      <div className="progresso-centro">
+        <span className="previsao-periodo destaque">{previsao.periodo_previsto ?? "—"}</span>
         {previsao.prazo && previsao.dentro_do_prazo != null && (
           <span className={`selo ${atrasado ? "alerta" : "ok"}`}>
             {atrasado ? "▲ depois do prazo" : "✓ dentro do prazo"} ({previsao.prazo})
           </span>
         )}
       </div>
-      <dl className="previsao-lista">
-        <div><dt>Falta cumprir</dt><dd>{horas(previsao.ch_restante)}</dd></div>
-        <div><dt>Seu ritmo</dt><dd>{previsao.ritmo} h/semestre</dd></div>
-        <div><dt>Semestres depois deste</dt><dd>{previsao.semestres_restantes ?? "—"}</dd></div>
-        <div><dt>Para terminar no prazo</dt><dd>{previsao.ritmo_para_o_prazo ? `${previsao.ritmo_para_o_prazo} h/semestre` : "—"}</dd></div>
-      </dl>
-    </section>
+    </Materia>
   );
 }

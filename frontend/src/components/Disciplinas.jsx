@@ -9,10 +9,7 @@ export default function Disciplinas({ concluidas, pendentes }) {
   return (
     <section className="bloco largo">
       <div className="bloco-cabecalho">
-        <div>
-          <h2>Disciplinas</h2>
-          <p className="bloco-dica">{lista.length} {aba === "concluidas" ? "concluídas" : "não concluídas"} · {horas(total)}</p>
-        </div>
+        <h2>Disciplinas</h2>
         <div className="filtros" role="tablist">
           <button role="tab" aria-selected={aba === "concluidas"} className={`filtro ${aba === "concluidas" ? "ativo" : ""}`}
                   onClick={() => setAba("concluidas")}>Concluídas ({concluidas.length})</button>
@@ -20,6 +17,7 @@ export default function Disciplinas({ concluidas, pendentes }) {
                   onClick={() => setAba("pendentes")}>Não concluídas ({pendentes.length})</button>
         </div>
       </div>
+      <p className="bloco-dica">{lista.length} {aba === "concluidas" ? "concluídas" : "não concluídas"} · {horas(total)}</p>
 
       <div className="tabela-rolagem">
         <table>
