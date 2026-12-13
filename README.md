@@ -4,8 +4,6 @@
 
 > Hospedado no plano gratuito do Render: se o site estiver parado, o primeiro acesso pode levar até um minuto.
 
-![Tela inicial do Cursor](docs/upload.png)
-
 **Tecnologias:** Python · FastAPI · pdfplumber · pandas · React · Recharts · Vite · Docker
 
 ## O que ele mostra
