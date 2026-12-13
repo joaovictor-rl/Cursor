@@ -1,9 +1,5 @@
 <p align="center"><img src="docs/banner.png" alt="Cursor — calculadora de trajetória acadêmica"></p>
 
-# Cursor
-
-**Calculadora de trajetória acadêmica para alunos da UFPA.** Você envia o PDF do histórico emitido pelo SIGAA e o Cursor mostra, em uma página, em que ponto do curso você está e quanto falta para se formar.
-
 **Acesse:** [cursor-vfrg.onrender.com](https://cursor-vfrg.onrender.com)
 
 > Hospedado no plano gratuito do Render: se o site estiver parado, o primeiro acesso pode levar até um minuto.
